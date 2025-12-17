@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Hide posts by Indian names",
+  "version": "1.2",
+  "description": "Hides posts/comments that contain names matching entries in Indian_Names.csv",
+  "icons": {
+    "48": "icon48.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [],
+  "host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["Indian_Names.csv"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
